@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { artworks } from '../data/artworks'
 import type { Artwork } from '../data/artworks'
 
@@ -151,34 +152,41 @@ function Gallery() {
           className="flex flex-col gap-5"
         >
           {column.map(artwork => (
-            <figure
+            <Link
               key={artwork.id}
-              data-artwork-id={artwork.id}
-              className="group relative cursor-pointer"
-              style={{ aspectRatio: `${artwork.imageWidth} / ${artwork.imageHeight}` }}
+              to={`/gallery/${artwork.id}`}
+              className="group block"
             >
-              {seenArtworkIds.has(artwork.id) && (
-                <img
-                  src={artwork.src}
-                  alt={artwork.alt}
-                  decoding="async"
-                  className="page-fade-in w-full transition-[filter] duration-300 group-hover:brightness-50"
-                  width={artwork.imageWidth}
-                  height={artwork.imageHeight}
-                />
-              )}
-
-              <span
-                className="
-                  absolute bottom-10 right-10 text-white opacity-0 text-[1.35rem]
-                  font-light transition-opacity duration-300 group-hover:opacity-100
-                  after:block after:h-px after:bg-current after:scale-x-0
-                  after:transition-transform after:duration-300 hover:after:scale-x-98
-                "
+              <figure
+                data-artwork-id={artwork.id}
+                className="relative"
+                style={{ aspectRatio: `${artwork.imageWidth} / ${artwork.imageHeight}` }}
               >
-                View Details&nbsp;&nbsp;→
-              </span>
-            </figure>
+                {seenArtworkIds.has(artwork.id) && (
+                  <img
+                    src={artwork.src}
+                    alt={artwork.alt}
+                    decoding="async"
+                    className="
+                      page-fade-in w-full transition-[filter] duration-300
+                      group-hover:brightness-50 group-focus-visible:brightness-50"
+                    width={artwork.imageWidth}
+                    height={artwork.imageHeight}
+                  />
+                )}
+
+                <span
+                  className="
+                    absolute inset-0 flex items-center justify-center text-white
+                    opacity-0 text-[0.74rem] font-light transition-opacity duration-300
+                    group-hover:opacity-100 group-focus-visible:opacity-100 uppercase
+                    tracking-[0.2em]
+                  "
+                >
+                  View Details
+                </span>
+              </figure>
+            </Link>
           ))}
         </div>
       ))}

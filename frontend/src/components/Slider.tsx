@@ -67,13 +67,13 @@ function Slider({ artworks }: SliderProps) {
             ref={sliderRef}
             onScroll={handleScroll}
             className="
-              flex h-208 overflow-x-scroll snap-x snap-mandatory scroll-smooth rounded-lg
+              flex h-120 overflow-x-scroll snap-x snap-mandatory scroll-smooth rounded-lg
               shadow-xl [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden
             "
           >
             {artworks.length === 0 ? (
               // Render this message when no artwork objects are received by this component
-              <div className="relative text-[1.3rem] w-full top-[40%] italic">
+              <div className="relative text-[0.9rem] w-full top-[40%]">
                 <p>No artwork to display.</p>
               </div>
             ) : (
@@ -103,7 +103,7 @@ function Slider({ artworks }: SliderProps) {
                 disabled={activeIndex === 0}
                 className={`${sliderButtonClass} left-[20%]`}
               >
-                <img src={chevronLeft} alt="" className="size-20" />
+                <img src={chevronLeft} alt="" className="size-12" />
               </button>
 
               <button
@@ -113,7 +113,7 @@ function Slider({ artworks }: SliderProps) {
                 disabled={activeIndex === artworks.length - 1}
                 className={`${sliderButtonClass} right-[20%]`}
               >
-                <img src={chevronRight} alt="" className="size-20" />
+                <img src={chevronRight} alt="" className="size-12" />
               </button>
             </>
           )}
@@ -122,17 +122,17 @@ function Slider({ artworks }: SliderProps) {
 
         {/* Dots -- Keep this rendered as long as there are available artworks */}
         {artworks.length > 0 && (
-          <div className="mt-14 flex justify-center items-center gap-12">
+          <div className="mt-8 flex justify-center items-center gap-7">
             {artworks.map((artwork, index) => (
               <button
                 key={artwork.id}
                 type="button"
                 onClick={() => scrollToArtwork(index)}
-                className="grid place-items-center rounded-[50%] cursor-pointer"
+                className="grid place-items-center rounded-full cursor-pointer"
               >
                 <span
                   className={`
-                    size-4 rounded-full bg-[darkgray] transition-opacity duration-300
+                    size-2.5 rounded-full bg-[darkgray] transition-opacity duration-300
                     ${index === activeIndex ? 'opacity-100' : 'opacity-30'}
                   `}
                 />
@@ -145,10 +145,10 @@ function Slider({ artworks }: SliderProps) {
 
       {/* Artwork Title -- Keep this rendered only when the particular artwork exists */}
       {activeArtwork && (
-        <div className="mt-14">
+        <div className="mt-8">
           <p
             key={activeArtwork.id}
-            className="font-light text-[1.9rem] italic animate-[partialFadeIn_500ms_ease]"
+            className="uppercase text-[0.9rem] tracking-[0.14em] animate-[partialFadeIn_500ms_ease]"
           >
             {activeArtwork.title}
           </p>
